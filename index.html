@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Instagram Analyzer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div>
+
+            <h1>Keppo</h1>
+
+            <p>
+                Aplikasi analisis mutualan instagram. Biar tau siapa yang unfollow, tapi ga akurat 100% sih
+            </p>
+
+        </div>
+
+        <div class="header-actions">
+
+            <button id="themeBtn">
+                🌙
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- UPLOAD -->
+
+    <section class="upload-section">
+
+        <div
+            id="dropZone"
+            class="upload-card">
+
+            <div class="upload-icon">
+                📦
+            </div>
+
+            <h2>
+                Upload Instagram ZIP
+            </h2>
+
+            <p>
+                Drag & drop your Instagram data export file
+            </p>
+
+            <button id="browseBtn">
+                Browse File
+            </button>
+
+            <input
+                type="file"
+                id="zipInput"
+                accept=".zip"
+                hidden>
+
+        </div>
+
+    </section>
+
+    <!-- STATS -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>👥</span>
+            </div>
+
+            <h2 id="followersCount">
+                0
+            </h2>
+
+            <p>
+                Followers
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>➕</span>
+            </div>
+
+            <h2 id="followingCount">
+                0
+            </h2>
+
+            <p>
+                Following
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>🤝</span>
+            </div>
+
+            <h2 id="mutualCount">
+                0
+            </h2>
+
+            <p>
+                Mutual
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>❤️</span>
+            </div>
+
+            <h2 id="fansCount">
+                0
+            </h2>
+
+            <p>
+                Fans
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>🚫</span>
+            </div>
+
+            <h2 id="notFollowBackCount">
+                0
+            </h2>
+
+            <p>
+                Not Follow Back
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- TABS -->
+
+    <section class="content-card">
+
+        <div class="tabs">
+
+            <button
+                class="tab active"
+                data-tab="not">
+
+                Not Follow Back
+
+            </button>
+
+            <button
+                class="tab"
+                data-tab="fans">
+
+                Fans
+
+            </button>
+
+            <button
+                class="tab"
+                data-tab="mutual">
+
+                Mutual
+
+            </button>
+
+        </div>
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search username...">
+
+            <select id="sortSelect">
+
+                <option value="az">
+                    A-Z
+                </option>
+
+                <option value="za">
+                    Z-A
+                </option>
+
+            </select>
+
+            <button id="copyAllBtn">
+                Copy All
+            </button>
+
+            <button id="csvBtn">
+                CSV
+            </button>
+
+            <button id="excelBtn">
+                Excel
+            </button>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>No</th>
+                    <th>Username</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="tableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINATION -->
+
+        <div class="pagination">
+
+            <button id="prevPage">
+                Previous
+            </button>
+
+            <span id="pageInfo">
+                Page 1
+            </span>
+
+            <button id="nextPage">
+                Next
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- TOAST -->
+
+<div id="toast">
+    Copied
+</div>
+
+<!-- LOADER -->
+
+<div id="loadingOverlay">
+
+    <div class="loader-card">
+
+        <div class="spinner"></div>
+
+        <h3>
+            Analyzing ZIP...
+        </h3>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
